@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which web pages should an editor review first?</title>
+<meta name="description" content="A back-test on 14,604 anonymized pages: ranking which pages are likely to lose search visibility next.">
+<style>
+:root{--ink:#1d2b2f;--soft:#56666b;--teal:#2a6f77;--line:#d6dddf;--wash:#f1f5f5}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font:18px/1.65 Georgia,"Times New Roman",serif}
+main{max-width:42rem;margin:0 auto;padding:3.5rem 1.25rem 4rem}
+h1,h2,h3,table,figcaption,nav,.by,.key{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 1rem;text-wrap:balance}
+h2{font-size:1.4rem;line-height:1.25;margin:3.2rem 0 .8rem;padding-top:1.2rem;border-top:1px solid var(--line);text-wrap:balance}h3{font-size:1.02rem;margin:1.8rem 0 .3rem}
+p{margin:0 0 1.1rem}a{color:var(--teal);text-underline-offset:.15em}a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.by{color:var(--soft);font-size:.92rem;margin-bottom:2.2rem}
+.abs{background:var(--wash);padding:1.3rem 1.4rem;border-radius:6px}.abs h2{border:0;padding:0;margin:0 0 .5rem;font-size:1.05rem}.abs p{margin:0}
+nav{font-size:.92rem;margin:1.6rem 0 0;display:flex;flex-wrap:wrap;gap:.3rem 1.1rem}
+figure{margin:2rem 0}img{width:100%;height:auto;display:block}figcaption{font-size:.95rem;line-height:1.5;color:var(--soft);margin-top:.6rem}
+.scroll{overflow-x:auto;margin:1.4rem 0}table{border-collapse:collapse;width:100%;font-size:.88rem;line-height:1.4}
+th,td{text-align:left;padding:.55rem .7rem .55rem 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}tr.win td{font-weight:650}
+li{margin-bottom:.5rem}ul,ol{padding-left:1.3rem}
+</style></head><body><main>
+<h1>Which web pages should an editor review first?</h1>
+<p class="by">Sky Hannah Parado · FlyRank AI Internship, Machine Learning · December 2026</p>
+<section class="abs" id="abstract"><h2>Abstract</h2>
+<p>Can past search data tell an editor which pages are about to lose visibility? I used 14,604 anonymized pages from 26 clients and stood 30 days before the data export, using only what was known by then. I compared a plain rule with three models, always testing on clients the model had never seen. In the first 50 pages on each list, with at most 10 per client, logistic regression found 46 that went on to lose more than 20% of their impressions, the rule found 38, and random picking would find about 30. The result supports a review queue for a human editor, not a forecast for any single page or proof that editing helps.</p></section>
+<nav aria-label="Sections"><a href="#intro">Problem</a><a href="#data">Data</a><a href="#method">Method</a><a href="#results">Results</a><a href="#limits">Limits</a><a href="#recs">Recommendations</a><a href="#repro">Reproduce it</a></nav>
+
+<h2 id="intro">The problem: everything looks like it is falling</h2>
+<p>FlyRank helps clients manage large libraries of articles. An editor on such a library might have time to review 50 pages this week out of thousands. The obvious approach is to review whatever is falling.</p>
+<p>That does not narrow things down. In this data, 60% of visible pages lost more than a fifth of their search impressions in a single month. The editor needs an order: which pages first, and why.</p>
+<p>A wrong pick costs review time. A miss means a page people were finding slides with nobody looking.</p>
+
+<h2 id="data">Data: 14,604 pages, seen from 30 days earlier</h2>
+<p>I used the anonymized starter release of the FlyRank ML Internship dataset: 30,000 pages from 32 pseudonymized clients, with search and visit totals for the 90 days before one export. This is the small public slice, not FlyRank's full warehouse.</p>
+<div class="scroll"><table><tr><th>Days before export</th><th>Role</th></tr><tr><td>90 to 61</td><td>Past, used for features</td></tr><tr><td>60 to 31</td><td>Past, used for features</td></tr><tr><td>30 to 0</td><td>Outcome only</td></tr></table></div>
+<p>I left out pages with under 100 impressions in days 60 to 31, where a 20% drop is mostly noise, and pages under 90 days old at the decision point, whose first window is incomplete. That leaves 14,604 pages from 26 clients.</p>
+
+<h2 id="method">Method: a rule first, then a model that has to beat it</h2>
+<h3>What counts as a decline</h3><p>Impressions in the last 30 days more than 20% below the 30 days before. This is measured, not taken from a product score.</p>
+<h3>The rule</h3><p>Review a page first if it was already losing impressions, with more weight for pages more people see.</p>
+<h3>The models</h3><p>Logistic regression, a shallow decision tree and a random forest. Each used 21 inputs: impressions, clicks, visits and click rate from the two past windows, how they changed, page age, keyword data, content type and intent. I assume keyword data, type and intent were set before the decision point.</p>
+<h3>The test</h3><p>Five rounds, each holding out whole clients. Pages from one client share a site and a history, so mixing them between training and testing lets a model recognize the client instead of learning about pages.</p>
+<h3>Leakage checks</h3><p>I removed every column whose window overlaps the outcome, including ordinary 90-day totals. Putting those totals back lifted the random forest's AUC from 0.635 to 0.707. That looks like a better model, but it is the answer leaking in.</p>
+
+<h2 id="results">Results: the model found 46 of 50, the rule 38</h2>
+<figure><img src="img/top50.png" width="1120" height="480" alt="Bar chart. Pages that really declined out of 50 reviewed: random picking 30, plain rule 38, model 46."><figcaption>With at most 10 pages per client, the model's list held eight more real declines than the rule's.</figcaption></figure>
+<div class="scroll"><table><tr><th>Method</th><th class="n">AUC</th><th class="n">First 50</th><th class="n">First 100</th><th class="n">First 500</th><th class="n">First 50, max 10 per client</th></tr>
+<tr><td>Random picking</td><td class="n">0.500</td><td class="n">60%</td><td class="n">60%</td><td class="n">60%</td><td class="n">about 30 of 50</td></tr>
+<tr><td>Plain rule</td><td class="n">0.578</td><td class="n">76%</td><td class="n">76%</td><td class="n">72%</td><td class="n">38 of 50</td></tr>
+<tr class="win"><td>Logistic regression</td><td class="n">0.648</td><td class="n">84%</td><td class="n">87%</td><td class="n">81%</td><td class="n">46 of 50</td></tr>
+<tr><td>Decision tree</td><td class="n">0.626</td><td class="n">62%</td><td class="n">72%</td><td class="n">76%</td><td class="n">39 of 50</td></tr>
+<tr><td>Random forest</td><td class="n">0.635</td><td class="n">86%</td><td class="n">81%</td><td class="n">80%</td><td class="n">42 of 50</td></tr></table></div>
+<p>Percentages show how many of the first pages on each list really declined. AUC runs from 0.5 (coin flip) to 1. The model's gain over the rule was 0.070, with a 95% interval of 0.027 to 0.143 when I resampled whole clients. An AUC of 0.648 is a modest signal: good enough to order a list, too weak to trust on one page.</p>
+<h3>The first list was 50 pages from one client</h3>
+<p>Without a limit, every one of the model's first 50 pages belonged to the same client. The score alone (84%) hid that. A limit of 10 per client spread the list over nine clients.</p>
+<h3>The usual test would have picked a different winner</h3>
+<figure><img src="img/splits.png" width="1120" height="512" alt="Dot chart of AUC. Logistic regression: 0.684 on a random split, 0.648 on unseen clients. Decision tree: 0.672 and 0.626. Random forest: 0.707 and 0.635. The plain rule scores 0.578."><figcaption>On a random split the random forest looks best. On clients it has never seen, logistic regression is ahead.</figcaption></figure>
+
+<h2 id="limits">Limits: what this work cannot say</h2>
+<ul><li><strong>It is not causal.</strong> Nobody ran an experiment, so nothing here shows that reviewing or refreshing a page brings traffic back. It also says nothing about how Google ranks pages.</li>
+<li><strong>One export, one season.</strong> I could not test on a later month, and there was no separate final test set.</li>
+<li><strong>Few clients.</strong> There are 26, and the largest holds 35% of the pages.</li>
+<li><strong>Weaker inside one client.</strong> The median AUC within a client was 0.61, and for one client it was below 0.5.</li>
+<li><strong>The limit of 10 came after seeing results.</strong> Treat 46 as slightly optimistic. With a limit of 5 the model found 43 and the rule 37.</li>
+<li><strong>The rule wins one case.</strong> Among pages with 1,000 or more impressions, the rule got 74% of its first 50 right and the model 72%.</li>
+<li><strong>Vanished pages are missing,</strong> because a page needed 100 impressions to be included.</li></ul>
+
+<h2 id="recs">Recommendations: start with visible pages nobody clicks</h2>
+<figure><img src="img/archetypes.png" width="1120" height="576" alt="Bar chart of decline rate by page type: visible with no clicks 77%, young page settling 69%, falling quietly 66%, falling with clicks 64%, spike unwinding 59%, steady 45%."><figcaption>Pages with 1,000 or more impressions and no clicks declined most often. The dashed line is the 60% average.</figcaption></figure>
+<div class="scroll"><table><tr><th>Order</th><th>What the page looks like</th><th>First action</th><th class="n">In the top 50</th></tr>
+<tr><td>1</td><td>Seen 1,000+ times in 30 days, no clicks</td><td>Read the live title and snippet, then decide</td><td class="n">32</td></tr>
+<tr><td>2</td><td>Already falling, no clicks</td><td>Check for a merge or indexing problem, then refresh</td><td class="n">9</td></tr>
+<tr><td>3</td><td>Already falling, still earning clicks</td><td>Refresh review</td><td class="n">1</td></tr>
+<tr><td>4</td><td>Under 180 days old</td><td>Monitor and recheck in 30 days</td><td class="n">5</td></tr>
+<tr><td>5</td><td>Recent spike</td><td>Monitor; a drop may be a return to normal</td><td class="n">3</td></tr></table></div>
+<p>The order puts pages an editor can act on now ahead of pages to watch. A person should check every page first: is it live, is the topic seasonal, did the whole site fall? In the back-test, 17 of the 50 pages belonged to a client that was already down more than 20% overall. Deleting, redirecting and merging should never be automated.</p>
+<p>The next step is an experiment: review a random half of the queue, leave the other half, and compare.</p>
+
+<h2 id="repro">Reproduce it</h2>
+<p>All code is in <a href="https://github.com/skyparado/FlyRankInternship">the repository</a>, and the random seed is 42. Install <code>requirements.txt</code>, then run the notebooks in <a href="https://github.com/skyparado/FlyRankInternship/tree/main/work/notebooks">work/notebooks</a> in week order.</p>
+<ul><li><a href="https://github.com/skyparado/FlyRankInternship/blob/main/work/notebooks/capstone.ipynb">Capstone notebook</a>, which mirrors this paper</li>
+<li><a href="https://github.com/skyparado/FlyRankInternship/blob/main/work/notebooks/w06_validation_audit.ipynb">Validation audit</a></li>
+<li><a href="https://github.com/skyparado/FlyRankInternship/blob/main/work/scripts/refresh_lib.py">Shared code</a> and <a href="https://github.com/skyparado/FlyRankInternship/tree/main/work/outputs">saved metrics</a></li></ul>
+
+<h2 id="credit">Acknowledgments and data credit</h2>
+<p>Built on the FlyRank ML Internship dataset. Thanks to <a href="https://flyrank.ai">FlyRank</a> for the anonymized data and the starter pipeline. The code and text were drafted with an AI assistant.</p>
+</main></body></html>
