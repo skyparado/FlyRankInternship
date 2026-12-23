@@ -1,0 +1,152 @@
+{
+  "seed": 42,
+  "pages": 14604,
+  "clients": 26,
+  "base_rate": 0.6037,
+  "rule": {
+    "ROC AUC": 0.578,
+    "avg precision": 0.666,
+    "P@50": 0.76,
+    "P@100": 0.76,
+    "P@500": 0.72
+  },
+  "client_split": {
+    "logistic regression": {
+      "ROC AUC": 0.648,
+      "avg precision": 0.718,
+      "P@50": 0.84,
+      "P@100": 0.87,
+      "P@500": 0.812
+    },
+    "decision tree": {
+      "ROC AUC": 0.626,
+      "avg precision": 0.702,
+      "P@50": 0.62,
+      "P@100": 0.72,
+      "P@500": 0.756
+    },
+    "random forest": {
+      "ROC AUC": 0.635,
+      "avg precision": 0.712,
+      "P@50": 0.86,
+      "P@100": 0.81,
+      "P@500": 0.798
+    }
+  },
+  "random_split": {
+    "logistic regression": {
+      "ROC AUC": 0.684,
+      "avg precision": 0.76,
+      "P@50": 1.0,
+      "P@100": 0.97,
+      "P@500": 0.89
+    },
+    "decision tree": {
+      "ROC AUC": 0.672,
+      "avg precision": 0.74,
+      "P@50": 0.78,
+      "P@100": 0.75,
+      "P@500": 0.802
+    },
+    "random forest": {
+      "ROC AUC": 0.707,
+      "avg precision": 0.78,
+      "P@50": 0.92,
+      "P@100": 0.95,
+      "P@500": 0.92
+    }
+  },
+  "auc_gain_95ci": [
+    0.027,
+    0.143
+  ],
+  "top50_max10_per_client": {
+    "rule": 38,
+    "model": 46
+  },
+  "leak_test": {
+    "honest": {
+      "ROC AUC": 0.635,
+      "avg precision": 0.712,
+      "P@50": 0.86,
+      "P@100": 0.81,
+      "P@500": 0.798
+    },
+    "+ 90-day totals": {
+      "ROC AUC": 0.707,
+      "avg precision": 0.779,
+      "P@50": 1.0,
+      "P@100": 1.0,
+      "P@500": 0.938
+    },
+    "+ trend_pct": {
+      "ROC AUC": 1.0,
+      "avg precision": 1.0,
+      "P@50": 1.0,
+      "P@100": 1.0,
+      "P@500": 1.0
+    }
+  },
+  "sensitivity": [
+    {
+      "min impressions": 100,
+      "drop that counts": "20%",
+      "pages": 14604,
+      "base rate": 0.604,
+      "rule AUC": 0.578,
+      "model AUC": 0.648,
+      "rule P@50": 0.76,
+      "model P@50": 0.84
+    },
+    {
+      "min impressions": 100,
+      "drop that counts": "10%",
+      "pages": 14604,
+      "base rate": 0.702,
+      "rule AUC": 0.569,
+      "model AUC": 0.619,
+      "rule P@50": 0.82,
+      "model P@50": 0.86
+    },
+    {
+      "min impressions": 100,
+      "drop that counts": "30%",
+      "pages": 14604,
+      "base rate": 0.501,
+      "rule AUC": 0.584,
+      "model AUC": 0.668,
+      "rule P@50": 0.72,
+      "model P@50": 0.84
+    },
+    {
+      "min impressions": 50,
+      "drop that counts": "20%",
+      "pages": 16464,
+      "base rate": 0.602,
+      "rule AUC": 0.569,
+      "model AUC": 0.645,
+      "rule P@50": 0.76,
+      "model P@50": 0.84
+    },
+    {
+      "min impressions": 300,
+      "drop that counts": "20%",
+      "pages": 10870,
+      "base rate": 0.606,
+      "rule AUC": 0.587,
+      "model AUC": 0.652,
+      "rule P@50": 0.76,
+      "model P@50": 0.9
+    },
+    {
+      "min impressions": 1000,
+      "drop that counts": "20%",
+      "pages": 6520,
+      "base rate": 0.584,
+      "rule AUC": 0.592,
+      "model AUC": 0.64,
+      "rule P@50": 0.74,
+      "model P@50": 0.72
+    }
+  ]
+}
