@@ -1,0 +1,39 @@
+{
+  "picks_declined_of_50": 46,
+  "overall_decline_rate": 0.604,
+  "clients_at_limit": 3,
+  "rule_picks_declined_of_50": 38,
+  "archetypes": {
+    "visible_no_clicks": {
+      "pages": 648,
+      "observed_decline_rate": 0.769
+    },
+    "young_page_settling": {
+      "pages": 1291,
+      "observed_decline_rate": 0.686
+    },
+    "falling_quietly": {
+      "pages": 3024,
+      "observed_decline_rate": 0.664
+    },
+    "falling_with_clicks": {
+      "pages": 4359,
+      "observed_decline_rate": 0.643
+    },
+    "spike_unwinding": {
+      "pages": 1614,
+      "observed_decline_rate": 0.593
+    },
+    "steady": {
+      "pages": 3668,
+      "observed_decline_rate": 0.454
+    }
+  },
+  "queue_actions": {
+    "Title and snippet review": 32,
+    "Check, then refresh or merge": 9,
+    "Monitor, recheck in 30 days": 5,
+    "Monitor, do not edit yet": 3,
+    "Refresh review": 1
+  }
+}
