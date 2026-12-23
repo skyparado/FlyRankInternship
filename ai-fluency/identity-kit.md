@@ -11,7 +11,7 @@ These are the choices [my site](https://skyparado.github.io/portfolio/) uses, wr
 | Background | Warm cream | `#EEE7DF` |
 | Accent | Soft lavender | `#C3B4C6` |
 
-**Logo:** the pixel icon in my site header. The browser tab still shows a different symbol, so I will switch it to this one.
+**Logo:** the pixel icon in my site header. The browser tab uses it too.
 
 <img src="logo.svg" alt="Purple pixel icon" width="96">
 

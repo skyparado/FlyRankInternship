@@ -15,10 +15,13 @@ This is the plan for my live site, [skyparado.github.io/portfolio](https://skypa
 
 **Why VibeCheck leads.** It is the closest to risk work: it found 38 issues in seven classes and scored each one with CVSS. I built three of the vulnerable test apps and worked on the entry point that runs the scans and shows the scored report.
 
+**Done so far**
+
+- The one-line claim is at the top of the Security Knight view
+- "Email me" buttons are on the Security Knight view and the Projects page
+
 **Changes to make**
 
-- Put the one-line claim at the top of the Security Knight view
-- Add an "Email me" button at the end of every page
 - Add my access control and security auditing work, once I have permission
 - Bring role dates up to date
 
