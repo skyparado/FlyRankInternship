@@ -15,7 +15,7 @@
 
 3. Take one real screenshot of the work. Save it as a `.webp` about 960 pixels wide in `assets/projects/`.
 4. In `projects.html`, copy the VibeCheck card and paste it at the end of Featured projects. Change the `id`, category, picture, alt text, year, three beats, tags and link.
-5. Add one to the project count near the top of the page. It says 25 today.
+5. Add one to the project count near the top of the page and on the home page. Both say 26 today.
 6. Open the page on my laptop and at phone width. Click the link and the category filter.
 7. Commit, push, and check the live page.
 
@@ -23,17 +23,19 @@
 
 ## The next piece
 
-**My FlyRank research paper: [Which web pages should an editor review first?](https://skyparado.github.io/FlyRankInternship/)**
+**My access control and security auditing work.** It is the closest match to my claim: finding where access can go wrong and saying what to fix first.
 
-It fits my claim about finding where data can go wrong, because the most useful part was catching a model that was seeing the answer.
+- **Problem:** what the access looked like before, in one sentence.
+- **What I did:** what I checked and which part was mine.
+- **What came of it:** what the access looks like now, in one sentence.
 
-- **Problem:** An editor may have time to review 50 pages out of thousands, and 60% of the visible pages were falling, so "review what is falling" does not narrow it down.
-- **What I did:** I compared a plain rule with three models on 14,604 anonymized pages, tested only on clients the models had never seen, and removed every column that overlapped the outcome.
-- **What came of it:** With at most 10 pages per client, the best model's first 50 held 46 real declines and the rule's held 38. Leaving the overlapping totals in would have lifted one model's score from 0.635 to 0.707 for the wrong reason.
+**Before I write it:** I need permission to describe the internship security work. If a screenshot is not allowed, I will use a simple before and after diagram with no real names or systems.
 
-**Picture:** the top 50 chart from the paper. **Category:** AI.
+**Reminder:** Saturday, January 9, 2027, 10:30 AM, scheduled in the Claude app.
 
-**Reminder:** Monday, December 28, 2026, 10:07 PM, scheduled in the Claude app.
+## Already added with these steps
+
+- December 28, 2026: my [FlyRank research paper](https://skyparado.github.io/FlyRankInternship/), now a card on the [Projects page](https://skyparado.github.io/portfolio/projects.html)
 
 ## Keeping the context
 

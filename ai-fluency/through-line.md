@@ -19,6 +19,7 @@ This is the plan for my live site, [skyparado.github.io/portfolio](https://skypa
 
 - The one-line claim is at the top of the Security Knight view
 - "Email me" buttons are on the Security Knight view and the Projects page
+- My [FlyRank research paper](https://skyparado.github.io/FlyRankInternship/) is on the Projects page
 
 **Changes to make**
 
@@ -29,5 +30,3 @@ This is the plan for my live site, [skyparado.github.io/portfolio](https://skypa
 
 - Permission to describe the internship security work
 - A before and after of the access controls, one sentence each
-
-**Ready to add:** my [FlyRank research paper](https://skyparado.github.io/FlyRankInternship/)
