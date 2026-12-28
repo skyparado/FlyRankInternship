@@ -33,7 +33,7 @@ It fits my claim about finding where data can go wrong, because the most useful 
 
 **Picture:** the top 50 chart from the paper. **Category:** AI.
 
-**Reminder:** Saturday, January 9, 2027, 10:00 AM, in Google Calendar.
+**Reminder:** Monday, December 28, 2026, 10:07 PM, scheduled in the Claude app.
 
 ## Keeping the context
 
